@@ -86,7 +86,7 @@ struct MenuBarView: View {
 
     private var header: some View {
         HStack {
-            Text("Alerts Dashboard")
+            Text("Kubell")
                 .font(.callout.weight(.semibold))
             Spacer()
             if let last = model.lastPollDate {

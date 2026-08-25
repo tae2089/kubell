@@ -8,10 +8,10 @@ public struct RuleStore: Sendable {
         self.fileURL = fileURL
     }
 
-    /// Default location: ~/Library/Application Support/AlertsDashboard/rules.json
+    /// Default location: ~/Library/Application Support/Kubell/rules.json
     public static func defaultStore() -> RuleStore {
         let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-        return RuleStore(fileURL: base.appendingPathComponent("AlertsDashboard/rules.json"))
+        return RuleStore(fileURL: base.appendingPathComponent("Kubell/rules.json"))
     }
 
     public func load() throws -> [AlertRule] {

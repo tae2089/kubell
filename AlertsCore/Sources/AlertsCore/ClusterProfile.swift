@@ -72,10 +72,10 @@ public struct ProfileStore: Sendable {
         self.fileURL = fileURL
     }
 
-    /// Default location: ~/Library/Application Support/AlertsDashboard/profiles.json
+    /// Default location: ~/Library/Application Support/Kubell/profiles.json
     public static func defaultStore() -> ProfileStore {
         let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-        return ProfileStore(fileURL: base.appendingPathComponent("AlertsDashboard/profiles.json"))
+        return ProfileStore(fileURL: base.appendingPathComponent("Kubell/profiles.json"))
     }
 
     public func load() throws -> [ClusterProfile] {

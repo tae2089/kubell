@@ -12,7 +12,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 }
 
 @main
-struct AlertsDashboardApp: App {
+struct KubellApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @State private var model: AppModel
 
@@ -31,7 +31,7 @@ struct AlertsDashboardApp: App {
         }
         .menuBarExtraStyle(.window)
 
-        Window("Alerts Dashboard", id: "dashboard") {
+        Window("Kubell", id: "dashboard") {
             DashboardView(model: model)
                 .frame(minWidth: 860, minHeight: 560)
                 .onAppear { NSApp.activate(ignoringOtherApps: true) }

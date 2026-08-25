@@ -76,10 +76,10 @@ public struct TriageStore: Sendable {
         self.fileURL = fileURL
     }
 
-    /// Default location: ~/Library/Application Support/AlertsDashboard/triage.json
+    /// Default location: ~/Library/Application Support/Kubell/triage.json
     public static func defaultStore() -> TriageStore {
         let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-        return TriageStore(fileURL: base.appendingPathComponent("AlertsDashboard/triage.json"))
+        return TriageStore(fileURL: base.appendingPathComponent("Kubell/triage.json"))
     }
 
     public func load() throws -> TriageState {
