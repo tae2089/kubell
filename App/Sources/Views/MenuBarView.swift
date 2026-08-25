@@ -35,7 +35,17 @@ struct MenuBarView: View {
             if !unread.isEmpty {
                 Divider()
                 VStack(alignment: .leading, spacing: 1) {
-                    sectionTitle("발화 중")
+                    HStack {
+                        sectionTitle("발화 중")
+                        Spacer()
+                        Button("전체 읽음") {
+                            model.markAllRead()
+                        }
+                        .buttonStyle(.borderless)
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                        .padding(.trailing, 8)
+                    }
                     ForEach(unread.sorted { $0.since > $1.since }) { alert in
                         firingRow(alert)
                     }

@@ -494,6 +494,15 @@ final class AppModel {
         triage.ackedKeys.contains(alert.id)
     }
 
+    func markAllRead() {
+        let unread = visibleFiringAlerts.filter { !triage.ackedKeys.contains($0.id) }
+        guard !unread.isEmpty else { return }
+        for alert in unread {
+            triage.ackedKeys.insert(alert.id)
+        }
+        persistTriage()
+    }
+
     func toggleAck(_ alert: FiringAlert) {
         if triage.ackedKeys.contains(alert.id) {
             triage.ackedKeys.remove(alert.id)
