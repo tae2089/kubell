@@ -142,21 +142,22 @@ struct MenuBarView: View {
                     .foregroundStyle(.tertiary)
             }
             Spacer()
-            Button {
-                model.toggleAck(alert)
-            } label: {
-                Image(systemName: acked ? "arrow.uturn.backward.circle" : "checkmark.circle")
-                    .font(.caption)
+            if !acked {
+                Button {
+                    model.toggleAck(alert)
+                } label: {
+                    Image(systemName: "checkmark.circle")
+                        .font(.caption)
+                }
+                .buttonStyle(.borderless)
+                .foregroundStyle(.secondary)
+                .help("읽음")
             }
-            .buttonStyle(.borderless)
-            .foregroundStyle(.secondary)
-            .help(acked ? "확인 해제" : "확인")
         }
         .padding(.horizontal, 8)
         .padding(.vertical, 4)
         .contentShape(Rectangle())
         .help(AlertPresentation.detail(labels: alert.labels, value: alert.value))
-        .contextMenu { AlertTriageMenu(model: model, alert: alert) }
     }
 
     private func dotColor(_ profile: ClusterProfile, attention: Int, acked: Int, hasError: Bool) -> Color {
