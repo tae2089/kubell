@@ -317,6 +317,20 @@ struct DashboardView: View {
             }
 
             paneHeader("최근 이벤트", count: events.count)
+                .overlay(alignment: .trailing) {
+                    if !events.isEmpty {
+                        Button {
+                            model.clearEvents(profileID: profile.id)
+                        } label: {
+                            Image(systemName: "trash")
+                                .font(.caption)
+                        }
+                        .buttonStyle(.borderless)
+                        .foregroundStyle(.tertiary)
+                        .help("이벤트 지우기")
+                        .padding(.trailing, 14)
+                    }
+                }
             Divider()
 
             if events.isEmpty {

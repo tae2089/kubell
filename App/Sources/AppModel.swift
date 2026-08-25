@@ -231,6 +231,10 @@ final class AppModel {
         }
     }
 
+    func clearEvents(profileID: UUID) {
+        recentEvents.removeAll { $0.profileID == profileID }
+    }
+
     func setProfileEnabled(_ id: UUID, enabled: Bool) {
         guard var profile = profiles.first(where: { $0.id == id }), profile.isEnabled != enabled else { return }
         profile.isEnabled = enabled
