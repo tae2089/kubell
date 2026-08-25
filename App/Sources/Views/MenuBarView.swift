@@ -31,11 +31,12 @@ struct MenuBarView: View {
             }
             .padding(6)
 
-            if !model.visibleFiringAlerts.isEmpty {
+            let unread = model.visibleFiringAlerts.filter { !model.isAcked($0) }
+            if !unread.isEmpty {
                 Divider()
                 VStack(alignment: .leading, spacing: 1) {
                     sectionTitle("발화 중")
-                    ForEach(model.visibleFiringAlerts.sorted { $0.since > $1.since }) { alert in
+                    ForEach(unread.sorted { $0.since > $1.since }) { alert in
                         firingRow(alert)
                     }
                 }
@@ -122,16 +123,16 @@ struct MenuBarView: View {
         .help(error ?? "")
     }
 
+    /// Unread firing alerts only — marking one read removes it from the
+    /// popover; acked alerts stay visible (dimmed) in the dashboard.
     private func firingRow(_ alert: FiringAlert) -> some View {
-        let acked = model.isAcked(alert)
-        return HStack(alignment: .firstTextBaseline, spacing: 8) {
-            Image(systemName: acked ? "checkmark.circle.fill" : "flame.fill")
+        HStack(alignment: .firstTextBaseline, spacing: 8) {
+            Image(systemName: "flame.fill")
                 .font(.caption)
-                .foregroundStyle(acked ? AnyShapeStyle(.secondary) : AnyShapeStyle(.red))
+                .foregroundStyle(.red)
             VStack(alignment: .leading, spacing: 1) {
                 Text(alert.ruleName)
                     .font(.callout.weight(.medium))
-                    .foregroundStyle(acked ? .secondary : .primary)
                     .lineLimit(1)
                 Text(AlertPresentation.subject(labels: alert.labels, value: alert.value))
                     .font(.caption2)
@@ -142,17 +143,15 @@ struct MenuBarView: View {
                     .foregroundStyle(.tertiary)
             }
             Spacer()
-            if !acked {
-                Button {
-                    model.toggleAck(alert)
-                } label: {
-                    Image(systemName: "checkmark.circle")
-                        .font(.caption)
-                }
-                .buttonStyle(.borderless)
-                .foregroundStyle(.secondary)
-                .help("읽음")
+            Button {
+                model.toggleAck(alert)
+            } label: {
+                Image(systemName: "checkmark.circle")
+                    .font(.caption)
             }
+            .buttonStyle(.borderless)
+            .foregroundStyle(.secondary)
+            .help("읽음")
         }
         .padding(.horizontal, 8)
         .padding(.vertical, 4)
