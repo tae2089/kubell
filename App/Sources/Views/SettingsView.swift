@@ -1,4 +1,5 @@
 import AlertsCore
+import ServiceManagement
 import SwiftUI
 
 /// Global settings only. Per-cluster connection lives in the profile editor
@@ -8,11 +9,29 @@ struct SettingsView: View {
 
     @State private var draft = GlobalSettings()
     @State private var didLoadDraft = false
+    @State private var launchAtLogin = false
+    @State private var launchAtLoginError: String?
 
     private var hasUnappliedChanges: Bool { draft != model.settings }
 
     var body: some View {
         Form {
+            Section {
+                Toggle("로그인 시 자동 실행", isOn: $launchAtLogin)
+                    .onChange(of: launchAtLogin) { _, enabled in
+                        setLaunchAtLogin(enabled)
+                    }
+                if let launchAtLoginError {
+                    Label(launchAtLoginError, systemImage: "xmark.circle.fill")
+                        .font(.caption)
+                        .foregroundStyle(.red)
+                }
+            } header: {
+                Text("일반")
+            } footer: {
+                Text("현재 실행 중인 앱 위치를 로그인 항목으로 등록함. 앱을 옮기면 토글을 껐다 켜서 다시 등록.")
+            }
+
             Section("폴링") {
                 LabeledContent("확인 주기") {
                     HStack(spacing: 8) {
@@ -37,11 +56,29 @@ struct SettingsView: View {
         }
         .formStyle(.grouped)
         .safeAreaInset(edge: .bottom) { applyBar }
-        .frame(width: 460, height: 300)
+        .frame(width: 460, height: 380)
         .onAppear {
             guard !didLoadDraft else { return }
             didLoadDraft = true
             draft = model.settings
+            launchAtLogin = SMAppService.mainApp.status == .enabled
+        }
+    }
+
+    private func setLaunchAtLogin(_ enabled: Bool) {
+        // onAppear sync and error rollback also flip the binding; skip when
+        // the system state already matches so those don't re-register.
+        guard enabled != (SMAppService.mainApp.status == .enabled) else { return }
+        do {
+            if enabled {
+                try SMAppService.mainApp.register()
+            } else {
+                try SMAppService.mainApp.unregister()
+            }
+            launchAtLoginError = nil
+        } catch {
+            launchAtLoginError = error.localizedDescription
+            launchAtLogin = SMAppService.mainApp.status == .enabled
         }
     }
 
