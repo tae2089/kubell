@@ -141,6 +141,16 @@ struct MenuBarView: View {
                     .font(.caption2)
                     .foregroundStyle(.tertiary)
             }
+            Spacer()
+            Button {
+                model.toggleAck(alert)
+            } label: {
+                Image(systemName: acked ? "arrow.uturn.backward.circle" : "checkmark.circle")
+                    .font(.caption)
+            }
+            .buttonStyle(.borderless)
+            .foregroundStyle(.secondary)
+            .help(acked ? "확인 해제" : "확인")
         }
         .padding(.horizontal, 8)
         .padding(.vertical, 4)
